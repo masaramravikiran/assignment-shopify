@@ -1,0 +1,45 @@
+{
+  "id": 123456789,
+  "title": "Sample Drink Product",
+  "vendor": "Example Co",
+  "options": [
+    "Flavor"
+  ],
+  "images": [
+    "https://via.placeholder.com/1024?text=Image+1",
+    "https://via.placeholder.com/1024?text=Image+2",
+    "https://via.placeholder.com/1024?text=Image+3"
+  ],
+  "variants": [
+    {
+      "id": 1111,
+      "title": "Chocolate",
+      "price": "100.00",
+      "compare_at_price": "120.00",
+      "options": [
+        "Chocolate"
+      ],
+      "image": "https://via.placeholder.com/1024?text=Chocolate"
+    },
+    {
+      "id": 1112,
+      "title": "Vanilla",
+      "price": "100.00",
+      "compare_at_price": null,
+      "options": [
+        "Vanilla"
+      ],
+      "image": "https://via.placeholder.com/1024?text=Vanilla"
+    },
+    {
+      "id": 1113,
+      "title": "Orange",
+      "price": "100.00",
+      "compare_at_price": null,
+      "options": [
+        "Orange"
+      ],
+      "image": "https://via.placeholder.com/1024?text=Orange"
+    }
+  ]
+}

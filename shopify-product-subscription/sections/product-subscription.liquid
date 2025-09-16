@@ -1,0 +1,107 @@
+
+{% comment %}
+Product Subscription Section
+Requirements:
+- Expects to be rendered on a product template where `product` object is available
+- Renders a gallery, purchase options, flavor selectors, pricing, includes box, and Add-to-cart button
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'product-subscription.css' | asset_url }}">
+
+<div id="ps-root-{{ section.id }}" class="ps-wrapper"
+     data-product='{{ product | json | escape }}'
+     data-shop-currency="{{ shop.currency }}"
+     data-shop-money-format="{{ shop.money_format | escape }}">
+  <div class="ps-grid">
+    <!-- Gallery -->
+    <div class="ps-gallery" aria-hidden="false">
+      <div class="ps-main-image-wrap">
+        {% assign featured = product.featured_image | default: product.images.first %}
+        <img id="ps-main-image-{{ section.id }}" class="ps-main-image" src="{{ featured | img_url: '1024x1024' }}" alt="{{ product.title | escape }}">
+      </div>
+
+      <div class="ps-thumbs" id="ps-thumbs-{{ section.id }}">
+        {% for img in product.images %}
+          <button class="ps-thumb-btn" data-img-index="{{ forloop.index0 }}" aria-label="Image {{ forloop.index }}">
+            <img src="{{ img | img_url: '300x300' }}" alt="{{ product.title | escape }} thumb {{ forloop.index }}">
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right Column: Product Info and Controls -->
+    <div class="ps-content">
+      <h1 class="ps-title">{{ product.title }}</h1>
+      <div class="ps-vendor">{{ product.vendor }}</div>
+
+      <!-- Pricing -->
+      <div class="ps-pricing" id="ps-pricing-{{ section.id }}">
+        <div class="ps-price-row">
+          <span class="ps-compare" id="ps-compare-{{ section.id }}"></span>
+          <span class="ps-current" id="ps-current-{{ section.id }}"></span>
+        </div>
+        <div class="ps-subscription-note" id="ps-sub-note-{{ section.id }}"></div>
+      </div>
+
+      <!-- Purchase Options -->
+      <fieldset class="ps-purchase-options" aria-label="Purchase Mode" id="ps-modes-{{ section.id }}">
+        <legend>Purchase Mode</legend>
+        <label class="ps-mode">
+          <input type="radio" name="ps-mode-{{ section.id }}" value="single" checked>
+          Single Drink Subscription
+        </label>
+        <label class="ps-mode">
+          <input type="radio" name="ps-mode-{{ section.id }}" value="double">
+          Double Drink Subscription
+        </label>
+      </fieldset>
+
+      <!-- Flavor selectors -->
+      <div class="ps-flavors" id="ps-flavors-{{ section.id }}">
+        <!-- JS will populate flavor selector(s) -->
+      </div>
+
+      <!-- What's included -->
+      <div class="ps-includes" id="ps-includes-{{ section.id }}">
+        <h3>What's included</h3>
+        <div id="ps-includes-content-{{ section.id }}">
+          {% comment %}
+          Prefer product metafields namespace "subscription".
+          Example keys: subscription.single_includes, subscription.double_includes,
+          subscription.single_delivery_frequency, subscription.double_delivery_frequency
+          {% endcomment %}
+          {% assign single_includes = product.metafields.subscription.single_includes %}
+          {% assign double_includes = product.metafields.subscription.double_includes %}
+          {% if single_includes %}
+            <div data-mode="single">{% capture s %}{{ single_includes.value | escape }}{% endcapture %}{{ s | newline_to_br }}</div>
+          {% endif %}
+          {% if double_includes %}
+            <div data-mode="double" style="display:none;">{% capture d %}{{ double_includes.value | escape }}{% endcapture %}{{ d | newline_to_br }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Add to Cart -->
+      <div class="ps-actions">
+        <button id="ps-add-to-cart-{{ section.id }}" class="ps-add-btn" aria-live="polite">Add to cart</button>
+        <div id="ps-msg-{{ section.id }}" class="ps-msg" role="status" aria-atomic="true"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'product-subscription.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product Subscription Section",
+  "role": "main",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Product Subscription"
+    }
+  ]
+}
+{% endschema %}

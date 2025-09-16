@@ -1,0 +1,46 @@
+
+/* product-subscription.css
+Basic responsive layout and styles to match a tidy Figma mock.
+You should enhance this to match the exact design token (fonts, spacing, colors).
+*/
+
+.ps-wrapper { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #111; max-width: 1200px; margin: 0 auto; padding: 20px; }
+.ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.ps-gallery { border: 1px solid #eee; padding: 12px; border-radius: 8px; }
+.ps-main-image-wrap { text-align: center; }
+.ps-main-image { max-width: 100%; height: auto; border-radius: 6px; }
+.ps-thumbs { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.ps-thumb-btn { border: none; padding: 0; background: none; cursor: pointer; width: 64px; height: 64px; display: inline-block; }
+.ps-thumb-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+
+.ps-content { padding: 6px 10px; }
+.ps-title { font-size: 22px; margin: 0 0 6px; }
+.ps-vendor { font-size: 13px; color: #666; margin-bottom: 12px; }
+
+.ps-pricing { margin: 12px 0; }
+.ps-price-row { display:flex; align-items: baseline; gap: 12px; }
+.ps-compare { text-decoration: line-through; color: #999; font-size: 14px; }
+.ps-current { font-weight: 700; font-size: 20px; }
+
+.ps-purchase-options { margin: 16px 0; display:flex; gap: 12px; flex-direction: column; border: none; padding: 0; }
+.ps-mode { display:flex; gap: 8px; align-items: center; }
+.ps-mode input { transform: scale(1.1); }
+
+.ps-flavors { margin: 12px 0; }
+.ps-flavor-selector { margin-bottom: 10px; }
+.ps-flavor-title { font-weight: 600; margin-bottom: 6px; }
+.ps-swatches { display:flex; gap: 8px; flex-wrap:wrap; }
+.ps-swatch { border: 1px solid #ddd; background: #fff; cursor: pointer; border-radius: 6px; padding: 6px 10px; }
+.ps-swatch[aria-pressed="true"] { box-shadow: 0 1px 0 rgba(0,0,0,0.08) inset; background: #f8f8f8; }
+
+.ps-includes { border: 1px dashed #eee; padding: 12px; border-radius: 6px; margin-top: 12px; background: #fafafa; }
+.ps-includes h3 { margin-top: 0; }
+.ps-actions { margin-top: 16px; display:flex; gap: 12px; align-items:center; }
+.ps-add-btn { background: #0a66c2; color: white; border: none; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.ps-add-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.ps-msg { font-size: 13px; color: #444; }
+
+@media (max-width: 900px) {
+  .ps-grid { grid-template-columns: 1fr; }
+  .ps-thumbs { justify-content: center; }
+}
